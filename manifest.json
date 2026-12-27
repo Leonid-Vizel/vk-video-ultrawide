@@ -1,0 +1,20 @@
+{
+  "manifest_version": 3,
+  "name": "VK Видео на широком экране",
+  "version": "1.0.1",
+  "minimum_chrome_version": "104",
+  "description": "Широкоэкранные режимы просмотра в полноэкранном плеере VK Видео.",
+  "permissions": ["storage"],
+  "action": {
+    "default_title": "VK Видео на широком экране",
+    "default_popup": "popup.html"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://*.vkvideo.ru/*", "https://*.vk.com/*", "https://*.vk.ru/*"],
+      "all_frames": true,
+      "js": ["modes.js", "player-style.js", "player.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
